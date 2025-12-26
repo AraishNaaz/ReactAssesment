@@ -1,0 +1,56 @@
+@use "_mixin" as m;
+@use "_variable" as v;
+
+.projects {
+    background: #f2f4f7;
+    border-radius: 1rem;
+
+    .main {
+        @include m.flex(row, space-around, start);
+        padding: 1rem;
+
+        h1 {
+            padding: 10px 0;
+            font-size: 40px;
+            color: v.$color3;
+
+            span {
+                color: v.$color2;
+            }
+        }
+
+        p {
+            color: v.$color3;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .completed-project {
+            @include m.flex(row, space-around, center);
+            margin: 2.5rem;
+
+            h3 {
+                font-size: 35px;
+                color: v.$color3;
+
+                span {
+                    color: v.$color3;
+                    opacity: 0.9;
+                    font-size: 15px;
+                    font-weight: 900;
+                }
+            }
+        }
+        button{
+            
+            font-size: 35px;
+            padding: 1rem;
+            border-radius: 35px;
+            margin:2.5rem 1.5rem;
+            &:hover {
+                background-color: black;
+                color: #fff;
+            }
+        }
+    }
+}

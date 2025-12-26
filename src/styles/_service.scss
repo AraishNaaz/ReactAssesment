@@ -1,0 +1,222 @@
+@use "_mixin" as m;
+@use "_variable" as v;
+
+.services {
+    @include m.flex(column, center, center, 4rem);
+    background-image: url('../assets/service.jpg');
+    padding: 80px;
+    position: relative;
+    border-radius: 2rem;
+
+
+    .service-heading {
+        @include m.flex(row, center, center, 50rem);
+
+        h2 {
+            letter-spacing: 1px;
+            color: v.$color1;
+            font-weight: 700;
+            font-size: 1.4rem;
+
+        }
+
+        span {
+            color: v.$color2;
+        }
+
+        p {
+            color: v.$color1;
+            font-weight: 300;
+            font-size: 1rem;
+            width: 400px;
+        }
+    }
+
+    .service-cards {
+        @include m.flex(row, space-between, center);
+
+    }
+      .card-image {
+                transform: scale(1);
+                transition: all 0.3s ease;
+                border-radius: 0 4px 6px rgba(0, 0, 0, 0.1);
+                border-radius: 2rem;
+                position: absolute;
+                bottom: 0;
+                left: 0;
+            }
+
+            .card-image img {
+                width: 100%;
+                border-radius: 2rem;
+            }
+            
+            .arrow-btn {
+                position: absolute;
+                bottom: 15px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                border: none;
+                background: #111;
+                color: #fff;
+                font-size: 1.3rem;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                z-index: 15;
+
+            }
+    .service-card {
+   
+        position: relative;
+        flex: 1;
+        width: 18.75rem;
+        height: 25rem;
+        // padding: 1rem ;
+        background-color: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border-radius: 2rem;
+        // border: 1px solid rgba(255, 255, 255, 0.858);
+        overflow: hidden;
+             h3 {
+                margin-top: 10px;
+                color: v.$color1;
+                text-align: center;
+             }
+             
+              .horizontal-line {
+                width: 100%;
+                height: 1px;
+                background-color: white; 
+                position: absolute;
+                top: 56px;
+                z-index: 10;
+            }
+        &:hover {
+
+            background-color: #ff8a3d;
+
+            .arrow-btn {
+                background-color: #ff8a3d;
+            }
+
+            .card-image {
+                transform: scale(1.2);
+
+            }
+
+            h3 {
+                margin-top: 10px;
+                color: v.$color1;
+                text-align: center;
+            }
+ 
+
+        }
+
+        
+    }
+    .service-card::after {
+        content: "";
+        position: absolute;
+        bottom: -35px;
+        right: -35px;
+        width: 140px;
+        height: 140px;
+
+        /* MATCH PARENT BACKGROUND */
+        background-image: url('../assets/service.jpg');
+        background-size: cover/contain;
+        background-position: right bottom;
+
+
+        border-radius: 50%;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    /* SLIDER DOTS */
+    .slider-dots {
+        margin-top: 2.5rem;
+        display: flex;
+        justify-content: center;
+        gap: 0.6rem;
+
+        span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #666;
+        }
+
+        .active {
+            width: 22px;
+            border-radius: 12px;
+            background: #ff8a3d;
+        }
+    }
+}
+@media (max-width: 1087px) {
+  .services {
+    padding: 40px;
+
+    .service-heading {
+      flex-direction: column;
+      gap: 2rem;
+      text-align: center;
+
+      p {
+        width: 100%;
+      }
+    }
+
+    .service-cards {
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .service-card {
+      flex: none;        
+      max-width: 420px;  
+      height: 22rem;
+    }
+
+    h3{
+      color: v.$color1;
+      text-align: center;
+    }
+  }
+   .card-image {
+                transform: scale(1);
+                transition: all 0.3s ease;
+                border-radius: 0 4px 6px rgba(0, 0, 0, 0.1);
+                border-radius: 2rem;
+                position: absolute;
+                bottom: 0;
+                left: 0;
+            }
+
+            .card-image img {
+                width: 100%;
+                border-radius: 2rem;
+            }
+            .arrow-btn {
+                position: absolute;
+                bottom: 15px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                border: none;
+                background: #111;
+                color: #fff;
+                font-size: 1.3rem;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                z-index: 15;
+                &:hover {
+                    background: v.$color2;
+                }
+            }
+}

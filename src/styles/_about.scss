@@ -1,0 +1,95 @@
+@use "_mixin" as m;
+@use "_variable" as v;
+
+.abouts {
+    .about-heading {
+        margin-top: 50px;
+        font-size: 40px;
+        letter-spacing: 1px;
+        font-weight: 200;
+        color: v.$color3;
+        text-align: center;
+
+        span {
+            color: v.$color2;
+        }
+    }
+
+    .main-content {
+        @include m.flex(row, space-evenly, center);
+        padding: 2rem;
+    }
+
+    // left section...
+    .left {
+        h3 {
+            color: v.$color3;
+            font-size: 35px;
+
+            span {
+                opacity: 0.9;
+                font-size: 20px;
+                font-weight: 400;
+            }
+        }
+    }
+
+    // center section...
+    .center {
+        .timeline {
+            position: relative;
+            width: 60px;
+            margin: 50px auto;
+
+            &::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                height: 100%;
+                border-left:2px dashed #1e2a44;
+
+            }
+        }
+
+        .node {
+            position: relative;
+            width: 22px;
+            height: 22px;
+            background-origin: 50%;
+            margin: 80px auto;
+            border-radius: 50%;
+            z-index: 2;
+
+            &::after {
+                content: "";
+                position: absolute;
+                inset: -8px;
+                border-radius: 50%;
+                border: 2px dashed #1e2a44;
+            }
+        }
+
+        .orange {
+            background: #ff8a3d;
+        }
+
+        .dark {
+            background: #1e2a44;
+        }
+    }
+    // right section...
+    .right{
+      h3 {
+            color: v.$color3;
+            font-size: 35px;
+
+            span {
+                opacity: 0.9;
+                font-size: 20px;
+                font-weight: 400;
+            }
+        }
+    }
+}
