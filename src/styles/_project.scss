@@ -41,16 +41,68 @@
                 }
             }
         }
-        button{
-            
+
+        button {
+
             font-size: 35px;
             padding: 1rem;
             border-radius: 35px;
-            margin:2.5rem 1.5rem;
+            margin: 2.5rem 1.5rem;
+
             &:hover {
                 background-color: black;
                 color: #fff;
             }
+        }
+
+        .image-wrap {
+            width: 1000px;
+            cursor: pointer;
+            margin-left:2rem ;
+
+            .main-img {
+                width: 100%;
+                position: relative;
+                z-index: 3;
+            }
+
+            .doodles {
+                position: absolute;
+                left: 0;
+                width: 50%;
+                z-index: 2;
+                opacity: 0;
+                transform: scale(0.3);
+                transition: all 0.5s ease;
+                pointer-events: none;
+            }
+
+            &:hover {
+                .doodles {
+                    opacity: 1;
+                    transform: scale(0.9);
+                   
+                }
+            }
+        }
+    }
+}
+
+@media (max-width:1087px) {
+    .project {
+        .main {
+
+
+            .content {
+
+                h1{
+                  font-size: 30px;
+                }
+               
+            }
+             button {
+                    font-size: 20px;
+                }
         }
     }
 }

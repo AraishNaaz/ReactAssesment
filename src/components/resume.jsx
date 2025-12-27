@@ -42,10 +42,19 @@ const Resume = () => {
      </div>
 
      <div className='btn-group'>
-     <button></button>
-     <button></button>
-     <button></button>
-     <button></button>
+     <button>Landing Page</button>
+     <button>Product Design</button>
+     <button>Animation</button>
+     <button>Glassmorphism</button>
+     <button>Cards</button>
+     </div>
+
+     <div className='resume-footer'> 
+      <h1>
+        Lirante- Food Delivery Solution<button className='footer-arrow'>↗</button>
+      </h1>
+      <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. <br />
+      velit praesentium debitis ratione aliquid iusto aperiam aliquam quibusdam dicta neque fugiat!</p>
      </div>
    </section>
   )
